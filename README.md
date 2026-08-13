@@ -1,0 +1,16 @@
+# MabiTools downloads
+
+This is the one place to download public MabiTools releases.
+
+MabiTools is created and maintained by Nydri.
+
+| Tool | What it does | Download |
+| --- | --- | --- |
+| Hotkey Manager | Keeps separate, reusable hotkey profiles | [v2026.8.13](https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/tag/hm-v2026.8.13) |
+| Combat Analyser | Records and analyses combat | TBA |
+
+Download and run the Windows installer. Python is not required.
+
+## Questions or problems?
+
+- [Open an issue](https://github.com/LOOKaUSERNAME/mabi-tools-releases/issues)
