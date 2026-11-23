@@ -3,7 +3,7 @@
   "products": [
     {
       "id": "hm",
-      "name": "MabiTools - Hotkey Manager",
+      "name": "Hotkey Manager",
       "description": "Separate, reusable Mabinogi hotkey profiles",
       "sourceRepository": "https://github.com/LOOKaUSERNAME/mabi-tools-hm",
       "versioning": "commit-utc-calver",
