@@ -17,8 +17,19 @@ COMMIT_UTC_CALVER = re.compile(
     r"^(?P<year>\d{4})\.(?P<month>[1-9]|1[0-2])\."
     r"(?P<day>\d{2})(?:\.(?P<revision>[1-9]\d*))?$"
 )
-PRODUCT_ID = "hm"
-TAG_PREFIX = "hm"
+PRODUCT_ASSET_POLICIES = {
+    "hm": "windows-installer",
+    "cc": "windows-installer-portable",
+}
+# The first CC updater pinned the old repository spelling. Only its legacy
+# feed retains that redirect alias; canonical provenance always uses mabi-tools-cc.
+CC_LEGACY_SOURCE_REPOSITORY = "LOOKaUSERNAME/mabi-tools-channel-checker"
+
+
+def channel_filename(product_id: str, channel_name: str) -> str:
+    return "stable-v2.json" if (product_id, channel_name) == ("cc", "stable") else f"{channel_name}.json"
+
+
 SOURCE_ASSET_SUFFIXES = {
     ".bat",
     ".cmd",
@@ -37,19 +48,17 @@ SOURCE_ASSET_SUFFIXES = {
 }
 
 
-def is_hotkey_manager_installer(
-    product: dict,
-    version: str,
-    role: object,
-    name: object,
-) -> bool:
-    """Return whether one asset is HM's exact public Windows installer."""
-    return (
-        product.get("id") == "hm"
-        and product.get("releaseAssetPolicy") == "windows-installer"
-        and role == "installer"
-        and name == f"MabiTools-Hotkey-Manager-{version}-Setup-x64.exe"
-    )
+def expected_assets(product: dict, version: str) -> dict[str, str]:
+    """Keep each product's public binary asset boundary explicit."""
+    product_id = product.get("id")
+    if product_id == "hm":
+        return {"installer": f"MabiTools-Hotkey-Manager-{version}-Setup-x64.exe"}
+    if product_id == "cc":
+        return {
+            "installer": f"MabiTools-Channel-Checker-{version}-Setup-x64.exe",
+            "portable": f"MabiTools-Channel-Checker-{version}-win-x64.zip",
+        }
+    raise ValueError(f"Unsupported product ID {product_id!r}")
 
 
 def read_json(path: Path) -> dict:
@@ -100,11 +109,15 @@ def validate_assets(
     version: str,
 ) -> None:
     require(isinstance(assets, list) and bool(assets), f"{context}: assets must be a non-empty list")
-    if product.get("releaseAssetPolicy") == "windows-installer":
-        require(
-            len(assets) == 1,
-            f"{context}: Hotkey Manager releases must contain exactly one installer",
-        )
+    required_assets = expected_assets(product, version)
+    require(
+        product.get("releaseAssetPolicy") == PRODUCT_ASSET_POLICIES[product["id"]],
+        f"{context}: unsupported asset policy for {product['id']}",
+    )
+    require(
+        len(assets) == len(required_assets),
+        f"{context}: {product['id']} must contain exactly these asset roles: {', '.join(required_assets)}",
+    )
     names: set[str] = set()
     roles: set[str] = set()
     for asset in assets:
@@ -113,17 +126,10 @@ def validate_assets(
         role = asset.get("role")
         require(isinstance(name, str) and name == Path(name).name, f"{context}: unsafe asset name")
         lowered_name = name.lower()
-        hotkey_manager_installer = is_hotkey_manager_installer(
-            product,
-            version,
-            role,
-            name,
+        require(
+            isinstance(role, str) and required_assets.get(role) == name,
+            f"{context}: unexpected asset role or filename for {product['id']}: {role!r}, {name!r}",
         )
-        if product.get("releaseAssetPolicy") == "windows-installer":
-            require(
-                hotkey_manager_installer,
-                f"{context}: Hotkey Manager releases allow only the versioned Windows installer",
-            )
         require(
             not any(lowered_name.endswith(suffix) for suffix in SOURCE_ASSET_SUFFIXES),
             f"{context}: public source asset is not allowed: {name}",
@@ -157,7 +163,7 @@ def validate_record(
     context = str(path.relative_to(ROOT))
     product_id = product["id"]
     version = record.get("version")
-    expected_tag = f"{TAG_PREFIX}-v{version}"
+    expected_tag = f"{product_id}-v{version}"
     require(record.get("schemaVersion") == 1, f"{context}: unsupported schema")
     require(record.get("productId") == product_id, f"{context}: product mismatch")
     require(record.get("channel") == channel_name, f"{context}: channel mismatch")
@@ -196,7 +202,7 @@ def validate_record(
     return record
 
 
-def validate_channel(path: Path, product: dict, channel_name: str) -> None:
+def validate_channel(path: Path, product: dict, channel_name: str, *, legacy_cc: bool = False) -> None:
     channel = read_json(path)
     context = str(path.relative_to(ROOT))
     product_id = product["id"]
@@ -230,6 +236,12 @@ def validate_channel(path: Path, product: dict, channel_name: str) -> None:
         },
         "assets": record["assets"],
     }
+    if legacy_cc:
+        require(product_id == "cc" and channel_name == "stable"
+                and path == ROOT / "channels/cc/stable.json"
+                and record["source"]["repository"] == "LOOKaUSERNAME/mabi-tools-cc",
+                f"{context}: unsupported legacy compatibility feed")
+        expected_release["source"]["repository"] = CC_LEGACY_SOURCE_REPOSITORY
     require(release == expected_release, f"{context}: channel does not match its immutable record")
 
 
@@ -243,7 +255,7 @@ def main() -> None:
     for product in products:
         require(isinstance(product, dict), "products.json: every product must be an object")
         product_id = product.get("id")
-        require(product_id == PRODUCT_ID, f"products.json: unsupported product ID {product_id!r}")
+        require(product_id in PRODUCT_ASSET_POLICIES, f"products.json: unsupported product ID {product_id!r}")
         require(product_id not in seen, f"products.json: duplicate product ID {product_id}")
         seen.add(product_id)
         require(
@@ -252,8 +264,8 @@ def main() -> None:
         )
         release_asset_policy = product.get("releaseAssetPolicy")
         require(
-            product_id != "hm" or release_asset_policy == "windows-installer",
-            "products.json: Hotkey Manager must use the windows-installer asset policy",
+            release_asset_policy == PRODUCT_ASSET_POLICIES[product_id],
+            f"products.json: {product_id} must use the {PRODUCT_ASSET_POLICIES[product_id]} asset policy",
         )
         channels = product.get("channels")
         require(isinstance(channels, dict) and bool(channels), f"products.json: {product_id} has no channels")
@@ -275,10 +287,17 @@ def main() -> None:
         for channel_name, channel_url in channels.items():
             expected_url = (
                 f"https://raw.githubusercontent.com/{REPOSITORY}/main/"
-                f"channels/{product_id}/{channel_name}.json"
+                f"channels/{product_id}/{channel_filename(product_id, channel_name)}"
             )
             require(channel_url == expected_url, f"products.json: wrong {product_id}/{channel_name} URL")
-            validate_channel(ROOT / f"channels/{product_id}/{channel_name}.json", product, channel_name)
+            validate_channel(ROOT / f"channels/{product_id}/{channel_filename(product_id, channel_name)}", product, channel_name)
+            if (product_id, channel_name) == ("cc", "stable"):
+                legacy_path = ROOT / "channels/cc/stable.json"
+                validate_channel(legacy_path, product, channel_name, legacy_cc=True)
+                canonical = read_json(ROOT / "channels/cc/stable-v2.json")
+                legacy = read_json(legacy_path)
+                legacy["release"]["source"]["repository"] = canonical["release"]["source"]["repository"]
+                require(legacy == canonical, "channels/cc/stable.json: legacy feed must exactly mirror the canonical feed except for its repository alias")
             channel_count += 1
     print(f"Validated {len(products)} products and {channel_count} release channels.")
 
