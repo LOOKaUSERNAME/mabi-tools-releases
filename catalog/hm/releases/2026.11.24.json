@@ -5,12 +5,12 @@
   "channel": "stable",
   "centralTag": "hm-v2026.11.24",
   "releaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/tag/hm-v2026.11.24",
-  "cataloguedAt": "2026-11-24T00:35:16Z",
+  "cataloguedAt": "2026-11-24T02:12:51Z",
   "source": {
     "repository": "LOOKaUSERNAME/mabi-tools-hm",
     "tag": "v2026.11.24",
-    "tagObject": "125d8ad05e09f2b1d38894e072105bf764948270",
-    "commit": "a3794d0862033db403abb269633c46414408dcfe",
+    "tagObject": "78f897265b7acd9f7d5d95e7b607ba7bef6f9d38",
+    "commit": "404f83374c132bb8fa361109baa1e4cdbbf8a021",
     "publishedAt": "2026-11-23T17:59:27Z",
     "releaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-hm/releases/tag/v2026.11.24"
   },
@@ -18,8 +18,8 @@
     {
       "role": "installer",
       "name": "MabiTools-Hotkey-Manager-2026.11.24-Setup-x64.exe",
-      "size": 47229864,
-      "sha256": "72f966a51c948d3f9017e57628a12169ed60c6432f3a9fd4e762ae1ad3210e8c",
+      "size": 47218873,
+      "sha256": "37f3a62a4bb6223a43d4d0f20baa04a781b98fef63982c892968d0878a790987",
       "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/hm-v2026.11.24/MabiTools-Hotkey-Manager-2026.11.24-Setup-x64.exe"
     }
   ]
