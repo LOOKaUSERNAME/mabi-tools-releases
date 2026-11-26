@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "productId": "cc",
+  "channel": "stable",
+  "status": "published",
+  "version": "2026.11.26",
+  "centralTag": "cc-v2026.11.26",
+  "cataloguedAt": "2026-11-26T23:28:49Z",
+  "releaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/tag/cc-v2026.11.26",
+  "releaseId": 459113886,
+  "publishedAt": "2026-11-26T23:27:23Z",
+  "replacementVerifiedAt": "2026-11-26T22:22:16Z",
+  "source": {
+    "repository": "LOOKaUSERNAME/mabi-tools-cc",
+    "tag": "v2026.11.26",
+    "tagObject": "ce9792d942e58b3c69ff4e0190351b0e60354139",
+    "commit": "81ed58f9b8dd15b9be4ee5798b6b5838cb65baa0",
+    "publishedAt": "2026-11-26T23:27:00Z",
+    "releaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-cc/releases/tag/v2026.11.26",
+    "releaseId": 459113876
+  },
+  "assets": [
+    {
+      "role": "installer",
+      "name": "MabiTools-Channel-Checker-2026.11.26-Setup-x64.exe",
+      "size": 81368653,
+      "sha256": "870b9ffd9d40ba07c38608dd112d9d89ac8ed80ff1686cf3619696056249860d",
+      "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.11.26/MabiTools-Channel-Checker-2026.11.26-Setup-x64.exe",
+      "assetId": 797931649,
+      "uploadedAt": "2026-11-26T22:21:05Z",
+      "updatedAt": "2026-11-26T22:21:22Z"
+    },
+    {
+      "role": "portable",
+      "name": "MabiTools-Channel-Checker-2026.11.26-win-x64.zip",
+      "size": 65302669,
+      "sha256": "f33937131d2aca8799484e9dccc83d086d876838fa05a9ef6ff96358b5a37374",
+      "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.11.26/MabiTools-Channel-Checker-2026.11.26-win-x64.zip",
+      "assetId": 797931648,
+      "uploadedAt": "2026-11-26T22:21:05Z",
+      "updatedAt": "2026-11-26T22:21:20Z"
+    },
+    {
+      "role": "preview",
+      "name": "channel-checker-preview.png",
+      "size": 152264,
+      "sha256": "f769836655f90400852cac49d35ff7f0bcf45145c4e1c920d4b24bd45ebec578",
+      "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.11.26/channel-checker-preview.png",
+      "assetId": 794888437,
+      "uploadedAt": "2026-11-26T08:08:20Z",
+      "updatedAt": "2026-11-26T08:08:20Z"
+    }
+  ],
+  "build": {
+    "builtAtUtc": "2026-11-26T22:08:02.0818529Z",
+    "architecture": "windows-x64",
+    "sourceCommit": "81ed58f9b8dd15b9be4ee5798b6b5838cb65baa0",
+    "sourceTag": "v2026.11.26",
+    "tagObject": "ce9792d942e58b3c69ff4e0190351b0e60354139",
+    "qtVersion": "6.10.2",
+    "qtSourceSha256": "aeb78d29291a2b5fd53cb55950f8f5065b4978c25fb1d77f627d695ab9adf21e",
+    "runtimeVersion": "14.52.37029.0",
+    "runtimeMinimumVersion": "14.50.35719.0",
+    "runtimeSha256": "9c02c9ed120f671b900e6b9471d890e3b2414117a7e53f4ae2e855466fa2b7c9"
+  },
+  "installer": {
+    "appId": "{B81A179F-E1D0-471B-B274-B521D71C8088}",
+    "installDirectory": "%LOCALAPPDATA%\\Programs\\MabiTools\\Channel Checker",
+    "dataDirectory": "%LOCALAPPDATA%\\MabiTools-ChannelChecker",
+    "shortcut": "MabiTools\\Channel Checker",
+    "executable": "MabiTools.ChannelChecker.exe"
+  },
+  "updaterPolicy": {
+    "enabled": true,
+    "feedId": "cc-native-stable-v1",
+    "feedUrl": "https://raw.githubusercontent.com/LOOKaUSERNAME/mabi-tools-releases/main/channels/cc/native-stable-v1.json",
+    "activation": "published",
+    "legacyWpfFeed": "unchanged",
+    "hotkeyManagerFeed": "unchanged"
+  },
+  "verification": {
+    "host": "passed",
+    "hostLogSha256": "40b9bcf347f077ba9d040e81863b420badcfb5b3c215e41992b85060fabe690a",
+    "checks": [
+      "Release builder completed native, desktop, profile and service regressions.",
+      "Exact ZIP payload, Qt corresponding source, package hashes and annotated source tag verified."
+    ],
+    "cleanWindowsGuest": {
+      "startedUtc": "2026-11-26T22:15:59.8286951Z",
+      "securityBefore": 2,
+      "result": "PASS",
+      "checks": [
+        "Exact Setup installs in a clean Windows guest without changing security; silent install does not launch the app; installed payload provenance and hashes match",
+        "Installed Start Menu shortcut launches without flags and Settings opens",
+        "Interactive Setup finishes and launches Channel Checker without toggling the launch option; same-version reinstall preserves saved data",
+        "Exact portable ZIP launches without flags; packaged offline app and migration checks pass",
+        "Uninstall removes native executable and shortcut while preserving saved data"
+      ],
+      "sourceCommit": "81ed58f9b8dd15b9be4ee5798b6b5838cb65baa0",
+      "tagObject": "ce9792d942e58b3c69ff4e0190351b0e60354139",
+      "runtimeInitiallyPresent": false,
+      "securityAfter": 2,
+      "finishedUtc": "2026-11-26T22:20:24.0063874Z",
+      "launchDefaultVerification": {
+        "result": "PASS",
+        "method": "Finish-page screenshot shows the checked option; selecting Finish without toggling it launches the installed application."
+      }
+    },
+    "publicDownloads": [
+      {
+        "url": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.11.26/MabiTools-Channel-Checker-2026.11.26-win-x64.zip",
+        "size": 65302669,
+        "sha256": "f33937131d2aca8799484e9dccc83d086d876838fa05a9ef6ff96358b5a37374",
+        "verifiedAtUtc": "2026-11-26T22:21:59.081074+00:00",
+        "authenticated": false
+      },
+      {
+        "url": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.11.26/MabiTools-Channel-Checker-2026.11.26-Setup-x64.exe",
+        "size": 81368653,
+        "sha256": "870b9ffd9d40ba07c38608dd112d9d89ac8ed80ff1686cf3619696056249860d",
+        "verifiedAtUtc": "2026-11-26T22:21:54.507483+00:00",
+        "authenticated": false
+      }
+    ],
+    "pending": [
+      "A future strictly newer native release is required to verify production HTTPS download, confirmation and upgrade end to end."
+    ]
+  }
+}

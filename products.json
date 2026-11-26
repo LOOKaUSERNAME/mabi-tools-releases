@@ -11,6 +11,18 @@
       "channels": {
         "stable": "https://raw.githubusercontent.com/LOOKaUSERNAME/mabi-tools-releases/main/channels/hm/stable.json"
       }
+    },
+    {
+      "id": "cc",
+      "name": "Channel Checker",
+      "description": "Compares Mabinogi channel response time and connection stability",
+      "sourceRepository": "https://github.com/LOOKaUSERNAME/mabi-tools-cc",
+      "versioning": "commit-utc-calver",
+      "releaseAssetPolicy": "windows-installer-portable",
+      "updaterPolicy": "native-stable-v1",
+      "channels": {
+        "stable": "https://raw.githubusercontent.com/LOOKaUSERNAME/mabi-tools-releases/main/channels/cc/native-stable-v1.json"
+      }
     }
   ]
 }
