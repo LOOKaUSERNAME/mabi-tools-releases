@@ -12,6 +12,8 @@ Created and maintained by Nydri.
 
 Download and run the Windows installer.
 
+[Channel Checker source code](https://github.com/LOOKaUSERNAME/mabi-tools-cc).
+
 ![Channel Checker preview using sample data](https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.11.26/channel-checker-preview.png?v=f769836655f9)
 
 ## Questions or problems?
