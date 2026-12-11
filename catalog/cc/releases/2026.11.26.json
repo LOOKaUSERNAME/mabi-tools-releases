@@ -7,8 +7,8 @@
   "centralTag": "cc-v2026.11.26",
   "cataloguedAt": "2026-11-26T23:28:49Z",
   "releaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/tag/cc-v2026.11.26",
-  "releaseId": 476232744,
-  "publishedAt": "2026-12-10T05:54:29Z",
+  "releaseId": 478622119,
+  "publishedAt": "2026-12-11T17:55:10Z",
   "replacementVerifiedAt": "2026-11-26T22:22:16Z",
   "source": {
     "repository": "LOOKaUSERNAME/mabi-tools-cc",
@@ -26,9 +26,9 @@
       "size": 81368653,
       "sha256": "870b9ffd9d40ba07c38608dd112d9d89ac8ed80ff1686cf3619696056249860d",
       "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.11.26/MabiTools-Channel-Checker-2026.11.26-Setup-x64.exe",
-      "assetId": 858913339,
-      "uploadedAt": "2026-12-10T05:54:16Z",
-      "updatedAt": "2026-12-10T05:54:21Z"
+      "assetId": 866536702,
+      "uploadedAt": "2026-12-11T17:55:06Z",
+      "updatedAt": "2026-12-11T17:55:09Z"
     },
     {
       "role": "portable",
@@ -36,9 +36,9 @@
       "size": 65302669,
       "sha256": "f33937131d2aca8799484e9dccc83d086d876838fa05a9ef6ff96358b5a37374",
       "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.11.26/MabiTools-Channel-Checker-2026.11.26-win-x64.zip",
-      "assetId": 858913644,
-      "uploadedAt": "2026-12-10T05:54:23Z",
-      "updatedAt": "2026-12-10T05:54:27Z"
+      "assetId": 866536695,
+      "uploadedAt": "2026-12-11T17:55:06Z",
+      "updatedAt": "2026-12-11T17:55:09Z"
     },
     {
       "role": "preview",
@@ -46,9 +46,9 @@
       "size": 152264,
       "sha256": "f769836655f90400852cac49d35ff7f0bcf45145c4e1c920d4b24bd45ebec578",
       "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.11.26/channel-checker-preview.png",
-      "assetId": 858913254,
-      "uploadedAt": "2026-12-10T05:54:14Z",
-      "updatedAt": "2026-12-10T05:54:14Z"
+      "assetId": 866536697,
+      "uploadedAt": "2026-12-11T17:55:06Z",
+      "updatedAt": "2026-12-11T17:55:06Z"
     }
   ],
   "build": {

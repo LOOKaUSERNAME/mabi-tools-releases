@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "productId": "hm",
   "channel": "stable",
-  "updatedAt": "2026-12-11T00:18:12Z",
+  "updatedAt": "2026-12-11T17:58:53Z",
   "recordUrl": "https://raw.githubusercontent.com/LOOKaUSERNAME/mabi-tools-releases/main/catalog/hm/releases/2026.12.11.json",
   "release": {
     "version": "2026.12.11",
@@ -15,9 +15,9 @@
         "name": "MabiTools-Hotkey-Manager-2026.12.11-Setup-x64.exe",
         "sha256": "057cc1274ecfe5baa9b019656740cbabf9f621245c3a4e4aa057586593e63dd1",
         "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/hm-v2026.12.11/MabiTools-Hotkey-Manager-2026.12.11-Setup-x64.exe",
-        "assetId": 862958907,
-        "uploadedAt": "2026-12-11T00:16:57Z",
-        "updatedAt": "2026-12-11T00:17:01Z"
+        "assetId": 866537075,
+        "uploadedAt": "2026-12-11T17:55:12Z",
+        "updatedAt": "2026-12-11T17:55:16Z"
       }
     ],
     "source": {
