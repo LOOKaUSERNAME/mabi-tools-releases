@@ -6,30 +6,30 @@
   "architecture": "windows-x64",
   "installerAppId": "{B81A179F-E1D0-471B-B274-B521D71C8088}",
   "release": {
-    "version": "2026.11.26",
-    "centralTag": "cc-v2026.11.26",
-    "releaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/tag/cc-v2026.11.26",
+    "version": "2026.12.15.3",
+    "centralTag": "cc-v2026.12.15.3",
+    "releaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/tag/cc-v2026.12.15.3",
     "assets": [
       {
         "role": "installer",
-        "name": "MabiTools-Channel-Checker-2026.11.26-Setup-x64.exe",
-        "size": 81368653,
-        "sha256": "870b9ffd9d40ba07c38608dd112d9d89ac8ed80ff1686cf3619696056249860d",
-        "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.11.26/MabiTools-Channel-Checker-2026.11.26-Setup-x64.exe"
+        "name": "MabiTools-Channel-Checker-2026.12.15.3-Setup-x64.exe",
+        "size": 81715808,
+        "sha256": "27de5225c554790c7a4015e37ae90e5fe4cb043d01f2bb8ecf017fc2dca0d82a",
+        "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.15.3/MabiTools-Channel-Checker-2026.12.15.3-Setup-x64.exe"
       },
       {
         "role": "portable",
-        "name": "MabiTools-Channel-Checker-2026.11.26-win-x64.zip",
-        "size": 65302669,
-        "sha256": "f33937131d2aca8799484e9dccc83d086d876838fa05a9ef6ff96358b5a37374",
-        "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.11.26/MabiTools-Channel-Checker-2026.11.26-win-x64.zip"
+        "name": "MabiTools-Channel-Checker-2026.12.15.3-win-x64.zip",
+        "size": 65472776,
+        "sha256": "fe6b0f79b8bb84e2eaad333a2e4961884c28ada5e34e9768f8067b075603fd4a",
+        "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.15.3/MabiTools-Channel-Checker-2026.12.15.3-win-x64.zip"
       }
     ],
     "source": {
       "repository": "LOOKaUSERNAME/mabi-tools-cc",
-      "tag": "v2026.11.26",
-      "commit": "81ed58f9b8dd15b9be4ee5798b6b5838cb65baa0",
-      "tagObject": "ce9792d942e58b3c69ff4e0190351b0e60354139"
+      "tag": "v2026.12.15.3",
+      "commit": "05dbeea28562f2b50cc65c53f077e5d202078964",
+      "tagObject": "055e133ee0c5fab212f359abfb449c1c06aaca74"
     }
   }
 }

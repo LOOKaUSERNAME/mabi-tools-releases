@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "productId": "cc",
+  "channel": "stable",
+  "status": "pending-publication",
+  "version": "2026.12.15.3",
+  "centralTag": "cc-v2026.12.15.3",
+  "cataloguedAt": "2026-12-15T11:36:17Z",
+  "releaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/tag/cc-v2026.12.15.3",
+  "releaseId": null,
+  "publishedAt": null,
+  "replacementVerifiedAt": null,
+  "source": {
+    "repository": "LOOKaUSERNAME/mabi-tools-cc",
+    "tag": "v2026.12.15.3",
+    "tagObject": "055e133ee0c5fab212f359abfb449c1c06aaca74",
+    "commit": "05dbeea28562f2b50cc65c53f077e5d202078964",
+    "publishedAt": null,
+    "releaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-cc/releases/tag/v2026.12.15.3",
+    "releaseId": null
+  },
+  "assets": [
+    {
+      "role": "installer",
+      "name": "MabiTools-Channel-Checker-2026.12.15.3-Setup-x64.exe",
+      "size": 81715808,
+      "sha256": "27de5225c554790c7a4015e37ae90e5fe4cb043d01f2bb8ecf017fc2dca0d82a",
+      "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.15.3/MabiTools-Channel-Checker-2026.12.15.3-Setup-x64.exe",
+      "assetId": null,
+      "uploadedAt": null,
+      "updatedAt": null
+    },
+    {
+      "role": "portable",
+      "name": "MabiTools-Channel-Checker-2026.12.15.3-win-x64.zip",
+      "size": 65472776,
+      "sha256": "fe6b0f79b8bb84e2eaad333a2e4961884c28ada5e34e9768f8067b075603fd4a",
+      "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.15.3/MabiTools-Channel-Checker-2026.12.15.3-win-x64.zip",
+      "assetId": null,
+      "uploadedAt": null,
+      "updatedAt": null
+    }
+  ],
+  "build": {
+    "builtAtUtc": "2026-12-15T11:35:58.0494770Z",
+    "architecture": "windows-x64",
+    "sourceCommit": "05dbeea28562f2b50cc65c53f077e5d202078964",
+    "sourceTag": "v2026.12.15.3",
+    "tagObject": "055e133ee0c5fab212f359abfb449c1c06aaca74",
+    "qtVersion": "6.10.2",
+    "qtSourceSha256": "aeb78d29291a2b5fd53cb55950f8f5065b4978c25fb1d77f627d695ab9adf21e",
+    "runtimeVersion": "14.52.37029.0",
+    "runtimeMinimumVersion": "14.50.35719.0",
+    "runtimeSha256": "9c02c9ed120f671b900e6b9471d890e3b2414117a7e53f4ae2e855466fa2b7c9"
+  },
+  "installer": {
+    "appId": "{B81A179F-E1D0-471B-B274-B521D71C8088}",
+    "installDirectory": "%LOCALAPPDATA%\\Programs\\MabiTools\\Channel Checker",
+    "dataDirectory": "%LOCALAPPDATA%\\MabiTools-ChannelChecker",
+    "shortcut": "MabiTools\\Channel Checker",
+    "executable": "MabiTools.ChannelChecker.exe"
+  },
+  "updaterPolicy": {
+    "enabled": true,
+    "feedId": "cc-native-stable-v1",
+    "feedUrl": "https://raw.githubusercontent.com/LOOKaUSERNAME/mabi-tools-releases/main/channels/cc/native-stable-v1.json",
+    "activation": "pending-publication",
+    "legacyWpfFeed": "unchanged",
+    "hotkeyManagerFeed": "unchanged"
+  },
+  "verification": {
+    "host": "passed",
+    "hostLogSha256": "b3d942c0f35dffbd42718e1c4e3e6710658e7194f90bf7539f77f8d99cbd26ed",
+    "checks": [
+      "Release entry point completed its mandatory build gates.",
+      "Package sizes, SHA-256 hashes and source/tag identities verified."
+    ],
+    "cleanWindowsGuest": {
+      "startedUtc": "2026-12-15T11:39:50.2406457Z",
+      "finishedUtc": "2026-12-15T11:45:27.3593392Z",
+      "result": "PASS",
+      "sourceCommit": "05dbeea28562f2b50cc65c53f077e5d202078964",
+      "tagObject": "055e133ee0c5fab212f359abfb449c1c06aaca74",
+      "runtimeInitiallyPresent": true,
+      "checks": [
+        "Exact final Setup and ZIP verified in the existing offline Windows Sandbox; compatible runtime was already installed.",
+        "Compact Ready, Installing, Finished and Uninstall native pages inspected at 96 DPI without clipping.",
+        "Checked Finish option launched the exact installed application without arguments; normal Close exited with code 0.",
+        "Exact portable ZIP extracted and launched without arguments; payload hashes and source/tag manifest matched; normal Close exited with code 0.",
+        "Uninstall removed owned payload, shortcut and registration while preserving profile/history hashes, shared runtime bytes and an unrelated neighbouring file."
+      ]
+    },
+    "publicDownloads": [],
+    "pending": [
+      "Native Windows 150% installer rendering remains unverified: this Sandbox lacks a usable Display settings page. Native captures are 96 DPI; Qt scaling is separate evidence.",
+      "Disabled pause entries can expose IsEnabled=true and empty HelpText through Qt accessibility. Visible disabled styling, pointer rejection, keyboard skipping and the independent start guard have passing evidence.",
+      "Physical sleep/network recovery, logoff/shutdown and Explorer restart remain unverified. Injected lifecycle coverage is narrower.",
+      "A strictly newer production HTTPS download, confirmation and upgrade remains unverified.",
+      "Default offline Sandbox security is not equivalent to a normal VM with active Defender and online SmartScreen.",
+      "Public release/asset IDs, upload timestamps and anonymous download hash verification remain pending."
+    ]
+  }
+}
