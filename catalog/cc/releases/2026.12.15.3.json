@@ -2,22 +2,22 @@
   "schemaVersion": 1,
   "productId": "cc",
   "channel": "stable",
-  "status": "pending-publication",
+  "status": "published",
   "version": "2026.12.15.3",
   "centralTag": "cc-v2026.12.15.3",
   "cataloguedAt": "2026-12-15T11:36:17Z",
   "releaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/tag/cc-v2026.12.15.3",
-  "releaseId": null,
-  "publishedAt": null,
-  "replacementVerifiedAt": null,
+  "releaseId": 483165026,
+  "publishedAt": "2026-12-15T12:08:01Z",
+  "replacementVerifiedAt": "2026-12-15T12:08:54Z",
   "source": {
     "repository": "LOOKaUSERNAME/mabi-tools-cc",
     "tag": "v2026.12.15.3",
     "tagObject": "055e133ee0c5fab212f359abfb449c1c06aaca74",
     "commit": "05dbeea28562f2b50cc65c53f077e5d202078964",
-    "publishedAt": null,
+    "publishedAt": "2026-12-15T12:07:42Z",
     "releaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-cc/releases/tag/v2026.12.15.3",
-    "releaseId": null
+    "releaseId": 483165013
   },
   "assets": [
     {
@@ -26,9 +26,9 @@
       "size": 81715808,
       "sha256": "27de5225c554790c7a4015e37ae90e5fe4cb043d01f2bb8ecf017fc2dca0d82a",
       "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.15.3/MabiTools-Channel-Checker-2026.12.15.3-Setup-x64.exe",
-      "assetId": null,
-      "uploadedAt": null,
-      "updatedAt": null
+      "assetId": 884934742,
+      "uploadedAt": "2026-12-15T12:07:44Z",
+      "updatedAt": "2026-12-15T12:08:01Z"
     },
     {
       "role": "portable",
@@ -36,9 +36,9 @@
       "size": 65472776,
       "sha256": "fe6b0f79b8bb84e2eaad333a2e4961884c28ada5e34e9768f8067b075603fd4a",
       "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.15.3/MabiTools-Channel-Checker-2026.12.15.3-win-x64.zip",
-      "assetId": null,
-      "uploadedAt": null,
-      "updatedAt": null
+      "assetId": 884934744,
+      "uploadedAt": "2026-12-15T12:07:44Z",
+      "updatedAt": "2026-12-15T12:07:59Z"
     }
   ],
   "build": {
@@ -64,7 +64,7 @@
     "enabled": true,
     "feedId": "cc-native-stable-v1",
     "feedUrl": "https://raw.githubusercontent.com/LOOKaUSERNAME/mabi-tools-releases/main/channels/cc/native-stable-v1.json",
-    "activation": "pending-publication",
+    "activation": "published",
     "legacyWpfFeed": "unchanged",
     "hotkeyManagerFeed": "unchanged"
   },
@@ -90,14 +90,28 @@
         "Uninstall removed owned payload, shortcut and registration while preserving profile/history hashes, shared runtime bytes and an unrelated neighbouring file."
       ]
     },
-    "publicDownloads": [],
+    "publicDownloads": [
+      {
+        "url": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.15.3/MabiTools-Channel-Checker-2026.12.15.3-Setup-x64.exe",
+        "size": 81715808,
+        "sha256": "27de5225c554790c7a4015e37ae90e5fe4cb043d01f2bb8ecf017fc2dca0d82a",
+        "verifiedAtUtc": "2026-12-15T12:08:44Z",
+        "authenticated": false
+      },
+      {
+        "url": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.15.3/MabiTools-Channel-Checker-2026.12.15.3-win-x64.zip",
+        "size": 65472776,
+        "sha256": "fe6b0f79b8bb84e2eaad333a2e4961884c28ada5e34e9768f8067b075603fd4a",
+        "verifiedAtUtc": "2026-12-15T12:08:54Z",
+        "authenticated": false
+      }
+    ],
     "pending": [
       "Native Windows 150% installer rendering remains unverified: this Sandbox lacks a usable Display settings page. Native captures are 96 DPI; Qt scaling is separate evidence.",
       "Disabled pause entries can expose IsEnabled=true and empty HelpText through Qt accessibility. Visible disabled styling, pointer rejection, keyboard skipping and the independent start guard have passing evidence.",
       "Physical sleep/network recovery, logoff/shutdown and Explorer restart remain unverified. Injected lifecycle coverage is narrower.",
       "A strictly newer production HTTPS download, confirmation and upgrade remains unverified.",
-      "Default offline Sandbox security is not equivalent to a normal VM with active Defender and online SmartScreen.",
-      "Public release/asset IDs, upload timestamps and anonymous download hash verification remain pending."
+      "Default offline Sandbox security is not equivalent to a normal VM with active Defender and online SmartScreen."
     ]
   }
 }
