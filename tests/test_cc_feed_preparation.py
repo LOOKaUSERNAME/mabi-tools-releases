@@ -101,7 +101,9 @@ class FeedPreparationTests(unittest.TestCase):
         record['source']['publishedAt'] = None
         record['updaterPolicy']['activation'] = 'pending-publication'
         for asset in record['assets']:
-            asset.update(assetId=None, uploadedAt=None, updatedAt=None)
+            # Pending packages retain publication metadata for an existing preview.
+            if asset['role'] in ('installer', 'portable'):
+                asset.update(assetId=None, uploadedAt=None, updatedAt=None)
         path.write_text(json.dumps(record), encoding='utf-8')
         previous = self.snapshot()
         with self.assertRaisesRegex(ValueError, 'publication required'):
