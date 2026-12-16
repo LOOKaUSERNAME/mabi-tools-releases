@@ -42,13 +42,13 @@
     },
     {
       "role": "preview",
-      "size": 112569,
+      "size": 110059,
       "name": "channel-checker-preview.png",
-      "sha256": "398cf3d1c6d8dc528dc905cf327e15df61b29b7dca4f056f79bb9f13427c741e",
+      "sha256": "130f7473e6ea9b683fe252d9007c5dda05d91e5834c194bb3557b198df23f49b",
       "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.15.3/channel-checker-preview.png",
-      "assetId": 888495238,
-      "uploadedAt": "2026-12-16T03:41:43Z",
-      "updatedAt": "2026-12-16T03:41:44Z"
+      "assetId": 889402592,
+      "uploadedAt": "2026-12-16T08:13:44Z",
+      "updatedAt": "2026-12-16T08:13:45Z"
     }
   ],
   "build": {
