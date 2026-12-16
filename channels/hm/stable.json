@@ -2,28 +2,28 @@
   "schemaVersion": 1,
   "productId": "hm",
   "channel": "stable",
-  "updatedAt": "2026-12-16T04:08:50Z",
-  "recordUrl": "https://raw.githubusercontent.com/LOOKaUSERNAME/mabi-tools-releases/main/catalog/hm/releases/2026.12.16.1.json",
+  "updatedAt": "2026-12-16T07:51:53Z",
+  "recordUrl": "https://raw.githubusercontent.com/LOOKaUSERNAME/mabi-tools-releases/main/catalog/hm/releases/2026.12.16.json",
   "release": {
-    "version": "2026.12.16.1",
-    "centralTag": "hm-v2026.12.16.1",
-    "releaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/tag/hm-v2026.12.16.1",
+    "version": "2026.12.16",
+    "centralTag": "hm-v2026.12.16",
+    "releaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/tag/hm-v2026.12.16",
     "assets": [
       {
         "role": "installer",
-        "name": "MabiTools-Hotkey-Manager-2026.12.16.1-Setup-x64.exe",
-        "size": 110456991,
-        "sha256": "553679d6fee387f8575f60f96e615d2335c523271183b82a029ec707f24fd235",
-        "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/hm-v2026.12.16.1/MabiTools-Hotkey-Manager-2026.12.16.1-Setup-x64.exe",
-        "assetId": 888578087,
-        "uploadedAt": "2026-12-16T04:07:49Z",
-        "updatedAt": "2026-12-16T04:08:03Z"
+        "size": 110466886,
+        "name": "MabiTools-Hotkey-Manager-2026.12.16-Setup-x64.exe",
+        "sha256": "46114ecdb42325d1e331731bd8ff50152e3f1b86c61ad13cabf6095bae1af0db",
+        "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/hm-v2026.12.16/MabiTools-Hotkey-Manager-2026.12.16-Setup-x64.exe",
+        "assetId": 889324297,
+        "uploadedAt": "2026-12-16T07:51:13Z",
+        "updatedAt": "2026-12-16T07:51:29Z"
       }
     ],
     "source": {
       "repository": "LOOKaUSERNAME/mabi-tools-hm",
-      "tag": "v2026.12.16.1",
-      "commit": "fdf5eaffc59bc7fa9999ab68d87167f6f23053e7"
+      "tag": "v2026.12.16",
+      "commit": "33586794684ee948a1519b2808bbf6e8406885d1"
     }
   }
 }
