@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "productId": "cc",
+  "channel": "stable",
+  "release": {
+    "version": "2026.12.15.3",
+    "centralTag": "cc-v2026.12.15.3",
+    "releaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/tag/cc-v2026.12.15.3",
+    "assets": [
+      {
+        "role": "installer",
+        "name": "MabiTools-Channel-Checker-2026.12.15.3-Setup-x64.exe",
+        "size": 81715808,
+        "sha256": "27de5225c554790c7a4015e37ae90e5fe4cb043d01f2bb8ecf017fc2dca0d82a",
+        "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.15.3/MabiTools-Channel-Checker-2026.12.15.3-Setup-x64.exe"
+      },
+      {
+        "role": "portable",
+        "name": "MabiTools-Channel-Checker-2026.12.15.3-win-x64.zip",
+        "size": 65472776,
+        "sha256": "fe6b0f79b8bb84e2eaad333a2e4961884c28ada5e34e9768f8067b075603fd4a",
+        "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.15.3/MabiTools-Channel-Checker-2026.12.15.3-win-x64.zip"
+      }
+    ],
+    "source": {
+      "repository": "LOOKaUSERNAME/mabi-tools-cc",
+      "tag": "v2026.12.15.3",
+      "commit": "05dbeea28562f2b50cc65c53f077e5d202078964",
+      "tagObject": "055e133ee0c5fab212f359abfb449c1c06aaca74"
+    }
+  }
+}

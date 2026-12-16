@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import copy
 import argparse
 import re
 from datetime import date
@@ -64,6 +65,25 @@ def read_json(path: Path) -> dict:
 def require(condition: bool, message: str) -> None:
     if not condition:
         raise ValueError(message)
+
+
+def json_equal(actual: object, expected: object) -> bool:
+    """Compare JSON values without Python's bool/int/float coercion.
+
+    In particular, true and 1.0 are not interchangeable with schema version 1
+    or an integer byte count. Object order is irrelevant; array order is not.
+    """
+    if type(actual) is not type(expected):
+        return False
+    if isinstance(expected, dict):
+        return actual.keys() == expected.keys() and all(
+            json_equal(actual[key], value) for key, value in expected.items()
+        )
+    if isinstance(expected, list):
+        return len(actual) == len(expected) and all(
+            json_equal(value, reference) for value, reference in zip(actual, expected)
+        )
+    return actual == expected
 
 
 def validate_version(
@@ -152,7 +172,7 @@ def validate_assets(
         require(role not in roles, f"{context}: duplicate asset role {role}")
         names.add(name)
         roles.add(role)
-        require(isinstance(asset.get("size"), int) and asset["size"] > 0, f"{context}: invalid size for {name}")
+        require(type(asset.get("size")) is int and asset["size"] > 0, f"{context}: invalid size for {name}")
         require(isinstance(asset.get("sha256"), str) and SHA256.fullmatch(asset["sha256"]) is not None,
                 f"{context}: invalid SHA-256 for {name}")
         expected_url = f"https://github.com/{REPOSITORY}/releases/download/{central_tag}/{name}"
@@ -170,7 +190,7 @@ def validate_record(
     product_id = product["id"]
     version = record.get("version")
     expected_tag = f"{product_id}-v{version}"
-    require(record.get("schemaVersion") == 1, f"{context}: unsupported schema")
+    require(type(record.get("schemaVersion")) is int and record["schemaVersion"] == 1, f"{context}: unsupported schema")
     require(record.get("productId") == product_id, f"{context}: product mismatch")
     require(record.get("channel") == channel_name, f"{context}: channel mismatch")
     require(isinstance(version, str) and bool(version), f"{context}: missing version")
@@ -197,7 +217,7 @@ def validate_record(
             require(isinstance(asset, dict), f"{context}: invalid asset")
             asset_pending = pending and asset.get("role") != "preview"
             value = asset.get("assetId")
-            require(value is None if asset_pending else isinstance(value, int) and value > 0,
+            require(value is None if asset_pending else type(value) is int and value > 0,
                     f"{context}: invalid asset publication ID")
             for field in ("uploadedAt", "updatedAt"):
                 value = asset.get(field)
@@ -239,30 +259,73 @@ def validate_record(
     return record
 
 
+def cc_feeds_for_record(record: dict) -> dict[str, dict]:
+    """Project one validated CC record into its three client contracts.
+
+    Callers validate publication state and provenance before generating files.
+    The oldest client pins a retired repository name, so its optional source
+    field is omitted. No replacement or misleading source identity is invented.
+    """
+    fields = ("role", "name", "size", "sha256", "downloadUrl")
+    native = {
+        "schemaVersion": 1, "productId": "cc", "channel": "stable",
+        "feedId": "cc-native-stable-v1", "architecture": "windows-x64",
+        "installerAppId": "{B81A179F-E1D0-471B-B274-B521D71C8088}",
+        "release": {
+            "version": record["version"], "centralTag": record["centralTag"],
+            "releaseUrl": record["releaseUrl"],
+            "source": {key: record["source"][key]
+                       for key in ("repository", "tag", "commit", "tagObject")},
+            "assets": [{key: asset[key] for key in fields} for role in ("installer", "portable")
+                       for asset in record["assets"] if asset["role"] == role],
+        },
+    }
+    feeds = {"native-stable-v1": native}
+    for name in ("stable", "stable-v2"):
+        release = copy.deepcopy(native["release"])
+        if name == "stable":
+            release.pop("source")
+        feeds[name] = {
+            "schemaVersion": 1, "productId": "cc", "channel": "stable",
+            "release": release,
+        }
+    return feeds
+
+
+def validate_legacy_cc_channels(allow_pending: bool = False) -> None:
+    """Check discovery bridges against the same validated catalogue record.
+
+    Validation starts with the native feed so a shared mistake cannot make
+    three matching but invalid feeds look acceptable.
+    """
+    product = next(p for p in read_json(ROOT / "products.json")["products"] if p["id"] == "cc")
+    native_path = ROOT / "channels/cc/native-stable-v1.json"
+    validate_channel(native_path, product, "stable", allow_pending)
+    native = read_json(native_path)
+    version = native["release"]["version"]
+    record = read_json(ROOT / f"catalog/cc/releases/{version}.json")
+    feeds = cc_feeds_for_record(record)
+    for name in ("stable", "stable-v2"):
+        path = ROOT / f"channels/cc/{name}.json"
+        require(json_equal(read_json(path), feeds[name]),
+                f"{path.relative_to(ROOT)}: legacy bridge does not match the native release")
+
+
 def validate_channel(path: Path, product: dict, channel_name: str, allow_pending: bool = False) -> None:
     channel = read_json(path)
     context = str(path.relative_to(ROOT))
     product_id = product["id"]
     if product_id == "cc":
-        release = channel.get("release", {})
-        version = release.get("version", "")
+        release = channel.get("release")
+        require(isinstance(release, dict), f"{context}: missing current release")
+        version = release.get("version")
+        require(isinstance(version, str), f"{context}: missing version")
         validate_version(version, product, context)
         record = validate_record(ROOT / f"catalog/cc/releases/{version}.json", product, channel_name, allow_pending)
-        fields = ("role", "name", "size", "sha256", "downloadUrl")
-        expected = {
-            "schemaVersion": 1, "productId": "cc", "channel": "stable",
-            "feedId": "cc-native-stable-v1", "architecture": "windows-x64",
-            "installerAppId": "{B81A179F-E1D0-471B-B274-B521D71C8088}",
-            "release": {
-                "version": version, "centralTag": record["centralTag"], "releaseUrl": record["releaseUrl"],
-                "source": {key: record["source"][key] for key in ("repository", "tag", "commit", "tagObject")},
-                "assets": [{key: asset[key] for key in fields} for role in ("installer", "portable")
-                           for asset in record["assets"] if asset["role"] == role],
-            },
-        }
-        require(channel == expected, f"{context}: native feed does not match the catalogue")
+        expected = cc_feeds_for_record(record)["native-stable-v1"]
+        require(json_equal(channel, expected), f"{context}: native feed does not match the catalogue")
         return
-    require(channel.get("schemaVersion") == 1, f"{context}: unsupported schema")
+    require(type(channel.get("schemaVersion")) is int and channel["schemaVersion"] == 1, f"{context}: unsupported schema")
     require(channel.get("productId") == product_id, f"{context}: product mismatch")
     require(channel.get("channel") == channel_name, f"{context}: channel mismatch")
     require(isinstance(channel.get("updatedAt"), str) and ISO_UTC.fullmatch(channel["updatedAt"]) is not None,
@@ -292,13 +355,13 @@ def validate_channel(path: Path, product: dict, channel_name: str, allow_pending
         },
         "assets": record["assets"],
     }
-    require(release == expected_release, f"{context}: channel does not match its immutable record")
+    require(json_equal(release, expected_release), f"{context}: channel does not match its immutable record")
 
 
 
 def main(allow_pending: bool = False) -> None:
     products_document = read_json(ROOT / "products.json")
-    require(products_document.get("schemaVersion") == 1, "products.json: unsupported schema")
+    require(type(products_document.get("schemaVersion")) is int and products_document["schemaVersion"] == 1, "products.json: unsupported schema")
     products = products_document.get("products")
     require(isinstance(products, list) and bool(products), "products.json: products must be a non-empty list")
     seen: set[str] = set()
@@ -323,8 +386,10 @@ def main(allow_pending: bool = False) -> None:
         if product_id == "cc":
             require(channels == {"stable": NATIVE_FEED_URL} and product.get("updaterPolicy") == "native-stable-v1",
                     "products.json: CC requires its separate native feed")
-            require(sorted((ROOT / "channels/cc").rglob("*.json")) == [ROOT / "channels/cc/native-stable-v1.json"],
-                    "CC must not publish a legacy updater feed")
+            require(sorted((ROOT / "channels/cc").rglob("*.json")) == sorted(
+                ROOT / f"channels/cc/{name}.json" for name in ("native-stable-v1", "stable", "stable-v2")),
+                    "CC requires its native feed and the two legacy discovery bridges")
+            validate_legacy_cc_channels(allow_pending)
         else:
             require(bool(channels), f"products.json: {product_id} has no channels")
         catalog_root = ROOT / "catalog" / product_id / "releases"

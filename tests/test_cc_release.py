@@ -79,6 +79,72 @@ class ChannelCheckerReleaseTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'native feed does not match'):
                     catalog.validate_channel(FEED, PRODUCT, 'stable', allow_pending=True)
 
+    def test_legacy_bridges_match_current_verified_release(self):
+        catalog.validate_legacy_cc_channels()
+
+    def test_legacy_bridge_rejects_drift_and_false_source_identity(self):
+        read = catalog.read_json
+        for name in ('stable', 'stable-v2'):
+            path = ROOT / f'channels/cc/{name}.json'
+            for mutate in (
+                lambda f: f['release'].update(version='2026.11.23'),
+                lambda f: f['release']['assets'][0].update(sha256='0' * 64),
+                lambda f: f['release']['assets'][0].update(size=1),
+                lambda f: f['release']['assets'][0].update(downloadUrl='https://example.com/setup.exe'),
+                lambda f: f.update(productId='hm'),
+                lambda f: f['release'].update(source={'repository': 'LOOKaUSERNAME/mabi-tools-channel-checker'}),
+            ):
+                feed = read(path)
+                mutate(feed)
+                with self.subTest(name=name), patch.object(
+                    catalog, 'read_json', side_effect=lambda p: feed if p == path else read(p)
+                ):
+                    with self.assertRaisesRegex(ValueError, 'legacy bridge does not match'):
+                        catalog.validate_legacy_cc_channels()
+
+    def test_json_comparison_preserves_scalar_types(self):
+        self.assertTrue(catalog.json_equal({'b': [1, None], 'a': True},
+                                           {'a': True, 'b': [1, None]}))
+        for actual in (True, 1.0, '1', None, [1]):
+            with self.subTest(actual=actual):
+                self.assertFalse(catalog.json_equal(actual, 1))
+        self.assertFalse(catalog.json_equal({'value': [1.0]}, {'value': [1]}))
+
+    def test_all_cc_feeds_reject_coerced_json_types(self):
+        read = catalog.read_json
+        for name in ('native-stable-v1', 'stable', 'stable-v2'):
+            path = ROOT / f'channels/cc/{name}.json'
+            for mutate in (
+                lambda f: f.update(schemaVersion=True),
+                lambda f: f.update(schemaVersion=1.0),
+                lambda f: f['release']['assets'][0].update(
+                    size=float(f['release']['assets'][0]['size'])),
+                lambda f: f['release']['assets'][0].update(size=True),
+                lambda f: f.update(release=[]),
+            ):
+                feed = read(path)
+                mutate(feed)
+                with self.subTest(name=name), patch.object(
+                    catalog, 'read_json', side_effect=lambda p: feed if p == path else read(p)
+                ):
+                    with self.assertRaises(ValueError):
+                        catalog.validate_legacy_cc_channels()
+
+    def test_catalogue_rejects_boolean_and_floating_point_integers(self):
+        for mutate in (
+            lambda r: r.update(schemaVersion=True),
+            lambda r: r.update(schemaVersion=1.0),
+            lambda r: r['assets'][0].update(assetId=True),
+            lambda r: r['assets'][0].update(assetId=1.0),
+            lambda r: r['assets'][0].update(size=True),
+            lambda r: r['assets'][0].update(size=float(r['assets'][0]['size'])),
+        ):
+            record = catalog.read_json(PATH)
+            mutate(record)
+            with patch.object(catalog, 'read_json', return_value=record):
+                with self.assertRaises(ValueError):
+                    catalog.validate_record(PATH, PRODUCT, 'stable')
+
     def test_legacy_feed_cannot_be_registered(self):
         read = catalog.read_json
         def wrong_feed(path):
