@@ -2,22 +2,22 @@
   "schemaVersion": 1,
   "productId": "cc",
   "channel": "stable",
-  "status": "pending-publication",
+  "status": "published",
   "version": "2026.12.17",
   "centralTag": "cc-v2026.12.17",
   "cataloguedAt": "2026-12-17T19:03:42Z",
   "releaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/tag/cc-v2026.12.17",
-  "releaseId": null,
-  "publishedAt": null,
-  "replacementVerifiedAt": null,
+  "releaseId": 486882067,
+  "publishedAt": "2026-12-17T19:04:12Z",
+  "replacementVerifiedAt": "2026-12-17T19:04:37Z",
   "source": {
     "repository": "LOOKaUSERNAME/mabi-tools-cc",
     "tag": "v2026.12.17",
     "tagObject": "1fa3ba9eaf811f1043b506410c3dda23f5cfb1a2",
     "commit": "9a23674f97fe686f53f15bbf407d3d6b70f3f996",
-    "publishedAt": null,
+    "publishedAt": "2026-12-17T19:04:11Z",
     "releaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-cc/releases/tag/v2026.12.17",
-    "releaseId": null
+    "releaseId": 486882055
   },
   "assets": [
     {
@@ -26,9 +26,9 @@
       "size": 65475143,
       "sha256": "a6bc789950b9f2397048af5ede4197fb6b296280441e9a5753f6cb50d0430e04",
       "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.17/MabiTools-Channel-Checker-2026.12.17-win-x64.zip",
-      "assetId": null,
-      "uploadedAt": null,
-      "updatedAt": null
+      "assetId": 897346576,
+      "uploadedAt": "2026-12-17T19:04:13Z",
+      "updatedAt": "2026-12-17T19:04:30Z"
     },
     {
       "role": "installer",
@@ -36,9 +36,19 @@
       "size": 81716984,
       "sha256": "b8d90d816cffccbeb1e2cf071cfcd893a46b70263a119263f2eb7bf05111059a",
       "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.17/MabiTools-Channel-Checker-2026.12.17-Setup-x64.exe",
-      "assetId": null,
-      "uploadedAt": null,
-      "updatedAt": null
+      "assetId": 897346575,
+      "uploadedAt": "2026-12-17T19:04:13Z",
+      "updatedAt": "2026-12-17T19:04:33Z"
+    },
+    {
+      "role": "preview",
+      "name": "channel-checker-preview.png",
+      "size": 109964,
+      "sha256": "74dde2833e52ecbf6db5878b0069b6734f0f599e68e9168c253c393656ec0b53",
+      "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.17/channel-checker-preview.png",
+      "assetId": 897346567,
+      "uploadedAt": "2026-12-17T19:04:13Z",
+      "updatedAt": "2026-12-17T19:04:13Z"
     }
   ],
   "build": {
@@ -64,7 +74,7 @@
     "enabled": true,
     "feedId": "cc-native-stable-v1",
     "feedUrl": "https://raw.githubusercontent.com/LOOKaUSERNAME/mabi-tools-releases/main/channels/cc/native-stable-v1.json",
-    "activation": "pending-publication",
+    "activation": "published",
     "legacyWpfFeed": "unchanged",
     "hotkeyManagerFeed": "unchanged"
   },
@@ -93,7 +103,22 @@
         "Exact portable app passed simultaneous-start, visible/minimized/tray restoration, shutdown and abandoned-owner tests."
       ]
     },
-    "publicDownloads": [],
+    "publicDownloads": [
+      {
+        "url": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.17/MabiTools-Channel-Checker-2026.12.17-win-x64.zip",
+        "size": 65475143,
+        "sha256": "a6bc789950b9f2397048af5ede4197fb6b296280441e9a5753f6cb50d0430e04",
+        "verifiedAtUtc": "2026-12-17T19:04:29Z",
+        "authenticated": false
+      },
+      {
+        "url": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.17/MabiTools-Channel-Checker-2026.12.17-Setup-x64.exe",
+        "size": 81716984,
+        "sha256": "b8d90d816cffccbeb1e2cf071cfcd893a46b70263a119263f2eb7bf05111059a",
+        "verifiedAtUtc": "2026-12-17T19:04:37Z",
+        "authenticated": false
+      }
+    ],
     "pending": [
       "Native Windows 150% installer rendering remains unverified: this Sandbox lacks a usable Display settings page. Native captures are 96 DPI; Qt scaling is separate evidence.",
       "Disabled pause entries can expose IsEnabled=true and empty HelpText through Qt accessibility. Visible disabled styling, pointer rejection, keyboard skipping and the independent start guard have passing evidence.",
