@@ -2,22 +2,22 @@
   "schemaVersion": 1,
   "productId": "cc",
   "channel": "stable",
-  "status": "pending-publication",
+  "status": "published",
   "version": "2026.12.20.2",
   "centralTag": "cc-v2026.12.20.2",
   "cataloguedAt": "2026-12-20T03:08:06Z",
   "releaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/tag/cc-v2026.12.20.2",
-  "releaseId": null,
-  "publishedAt": null,
-  "replacementVerifiedAt": null,
+  "releaseId": 489661567,
+  "publishedAt": "2026-12-20T03:08:53Z",
+  "replacementVerifiedAt": "2026-12-20T03:09:19Z",
   "source": {
     "repository": "LOOKaUSERNAME/mabi-tools-cc",
     "tag": "v2026.12.20.2",
     "tagObject": "b891ae1b640bced77434d7c85ae7df19d564e56f",
     "commit": "218e24890cec91e21a04066040027e924ac0c665",
-    "publishedAt": null,
+    "publishedAt": "2026-12-20T03:08:31Z",
     "releaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-cc/releases/tag/v2026.12.20.2",
-    "releaseId": null
+    "releaseId": 489661559
   },
   "assets": [
     {
@@ -26,9 +26,9 @@
       "size": 65477072,
       "sha256": "4d789c3ea16267e99e98f7c5d206684f15591bae5a0de65dba0d46eeb4999847",
       "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.20.2/MabiTools-Channel-Checker-2026.12.20.2-win-x64.zip",
-      "assetId": null,
-      "uploadedAt": null,
-      "updatedAt": null
+      "assetId": 908804146,
+      "uploadedAt": "2026-12-20T03:08:32Z",
+      "updatedAt": "2026-12-20T03:08:49Z"
     },
     {
       "role": "installer",
@@ -36,9 +36,9 @@
       "size": 81715849,
       "sha256": "241108233b2a8b679547e26afba110534f7d9726b6117e9f14ced82cc27ace40",
       "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.20.2/MabiTools-Channel-Checker-2026.12.20.2-Setup-x64.exe",
-      "assetId": null,
-      "uploadedAt": null,
-      "updatedAt": null
+      "assetId": 908804144,
+      "uploadedAt": "2026-12-20T03:08:32Z",
+      "updatedAt": "2026-12-20T03:08:51Z"
     }
   ],
   "build": {
@@ -64,7 +64,7 @@
     "enabled": true,
     "feedId": "cc-native-stable-v1",
     "feedUrl": "https://raw.githubusercontent.com/LOOKaUSERNAME/mabi-tools-releases/main/channels/cc/native-stable-v1.json",
-    "activation": "pending-publication",
+    "activation": "published",
     "legacyWpfFeed": "unchanged",
     "hotkeyManagerFeed": "unchanged"
   },
@@ -96,7 +96,22 @@
         "Installed and portable copies share one profile owner."
       ]
     },
-    "publicDownloads": [],
+    "publicDownloads": [
+      {
+        "url": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.20.2/MabiTools-Channel-Checker-2026.12.20.2-win-x64.zip",
+        "size": 65477072,
+        "sha256": "4d789c3ea16267e99e98f7c5d206684f15591bae5a0de65dba0d46eeb4999847",
+        "verifiedAtUtc": "2026-12-20T03:08:58Z",
+        "authenticated": false
+      },
+      {
+        "url": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.20.2/MabiTools-Channel-Checker-2026.12.20.2-Setup-x64.exe",
+        "size": 81715849,
+        "sha256": "241108233b2a8b679547e26afba110534f7d9726b6117e9f14ced82cc27ace40",
+        "verifiedAtUtc": "2026-12-20T03:09:19Z",
+        "authenticated": false
+      }
+    ],
     "pending": [
       "Native Windows installer rendering at 150% was not exercised; Qt scaling checks cover the application only.",
       "Disabled pause entries can expose IsEnabled=true and empty HelpText through Qt accessibility. Visible disabled styling, pointer rejection, keyboard skipping and the independent start guard have passing evidence.",
