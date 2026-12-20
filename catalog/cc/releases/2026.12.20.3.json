@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "productId": "cc",
+  "channel": "stable",
+  "status": "pending-publication",
+  "version": "2026.12.20.3",
+  "centralTag": "cc-v2026.12.20.3",
+  "cataloguedAt": "2026-12-20T04:18:02Z",
+  "releaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/tag/cc-v2026.12.20.3",
+  "releaseId": null,
+  "publishedAt": null,
+  "replacementVerifiedAt": null,
+  "source": {
+    "repository": "LOOKaUSERNAME/mabi-tools-cc",
+    "tag": "v2026.12.20.3",
+    "tagObject": "e6f83f4896b0a1f8dfdbf864525098d8764b4a99",
+    "commit": "78ac305d65e457b991039b2105ff7f906b0ace31",
+    "publishedAt": null,
+    "releaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-cc/releases/tag/v2026.12.20.3",
+    "releaseId": null
+  },
+  "assets": [
+    {
+      "role": "portable",
+      "name": "MabiTools-Channel-Checker-2026.12.20.3-win-x64.zip",
+      "size": 65481815,
+      "sha256": "422188c4fea92207baa7616f2f7680b74aefcf18fb2613afb4e38342de8381b5",
+      "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.20.3/MabiTools-Channel-Checker-2026.12.20.3-win-x64.zip",
+      "assetId": null,
+      "uploadedAt": null,
+      "updatedAt": null
+    },
+    {
+      "role": "installer",
+      "name": "MabiTools-Channel-Checker-2026.12.20.3-Setup-x64.exe",
+      "size": 81714959,
+      "sha256": "d450613f86d535c452d3aad2d854275582e5c11a6602d816a5f7680b4bc28880",
+      "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.20.3/MabiTools-Channel-Checker-2026.12.20.3-Setup-x64.exe",
+      "assetId": null,
+      "uploadedAt": null,
+      "updatedAt": null
+    }
+  ],
+  "build": {
+    "builtAtUtc": "2026-12-20T04:12:49.9217846Z",
+    "architecture": "windows-x64",
+    "sourceCommit": "78ac305d65e457b991039b2105ff7f906b0ace31",
+    "sourceTag": "v2026.12.20.3",
+    "tagObject": "e6f83f4896b0a1f8dfdbf864525098d8764b4a99",
+    "qtVersion": "6.10.2",
+    "qtSourceSha256": "aeb78d29291a2b5fd53cb55950f8f5065b4978c25fb1d77f627d695ab9adf21e",
+    "runtimeVersion": "14.52.37029.0",
+    "runtimeMinimumVersion": "14.50.35719.0",
+    "runtimeSha256": "9c02c9ed120f671b900e6b9471d890e3b2414117a7e53f4ae2e855466fa2b7c9"
+  },
+  "installer": {
+    "appId": "{B81A179F-E1D0-471B-B274-B521D71C8088}",
+    "installDirectory": "%LOCALAPPDATA%\\Programs\\MabiTools\\Channel Checker",
+    "dataDirectory": "%LOCALAPPDATA%\\MabiTools-ChannelChecker",
+    "shortcut": "MabiTools\\Channel Checker",
+    "executable": "MabiTools.ChannelChecker.exe"
+  },
+  "updaterPolicy": {
+    "enabled": true,
+    "feedId": "cc-native-stable-v1",
+    "feedUrl": "https://raw.githubusercontent.com/LOOKaUSERNAME/mabi-tools-releases/main/channels/cc/native-stable-v1.json",
+    "activation": "pending-publication",
+    "legacyWpfFeed": "unchanged",
+    "hotkeyManagerFeed": "unchanged"
+  },
+  "verification": {
+    "host": "passed",
+    "hostLogSha256": "af14f02987310e8e01ae3e5494e7646b8126a4abf57ef37df1f073cd1ad5a166",
+    "checks": [
+      "The final annotated-tag build passed startup and focused channel-click/history checks. Scaled channel/session checks passed before the metadata-only version change; unchanged suites were not repeated.",
+      "Channel panels painted while history work was blocked; switching, pinning, cancellation, reader/store destruction and late-result ownership passed at Qt scales 1 and 1.5.",
+      "Read-only history jobs retained report bytes, the record index, save preferences and preceding storage errors; queued reads observed earlier mutations in order.",
+      "Current-check comparisons, sparse/dense history, native screen-edge placement and session/saved-history panel snapshots passed.",
+      "Exact Setup and portable container hashes, payload hashes and source/tag manifests were verified in the clean Windows guest, including upgrade from the previous public version, 2026.12.20.2."
+    ],
+    "cleanWindowsGuest": {
+      "startedUtc": "2026-12-20T04:13:29.0089876Z",
+      "finishedUtc": "2026-12-20T04:18:02.0454672Z",
+      "result": "PASS",
+      "sourceCommit": "78ac305d65e457b991039b2105ff7f906b0ace31",
+      "tagObject": "e6f83f4896b0a1f8dfdbf864525098d8764b4a99",
+      "runtimeInitiallyPresent": false,
+      "checks": [
+        "Exact Setup and portable container sizes and SHA-256 verified in the guest.",
+        "Initial native installation normal startup, repeated-launch exit, minimized restoration and orderly shutdown.",
+        "New Setup installed its prerequisites and exact application on the initially clean guest.",
+        "Upgrade from 2026.12.20.2 retained saved-history and preference bytes, native identity, Start menu shortcut and exact source/tag manifest.",
+        "Installed application normal startup, repeated-launch exit, minimized restoration and orderly shutdown.",
+        "Uninstall removed owned app/shortcut while preserving profile files, runtime and an unrelated neighbouring file.",
+        "Fresh native installation normal startup, repeated-launch exit, minimized restoration and orderly shutdown.",
+        "Portable application normal startup, repeated-launch exit, minimized restoration and orderly shutdown.",
+        "Installed and portable copies share one profile owner."
+      ]
+    },
+    "publicDownloads": [],
+    "pending": [
+      "Native Windows installer rendering at 150% was not exercised; Qt scaling checks cover the application only.",
+      "Disabled pause entries can expose IsEnabled=true and empty HelpText through Qt accessibility. Visible disabled styling and the existing pointer, keyboard and start guards are unchanged.",
+      "Physical sleep/network recovery, logoff/shutdown and Explorer restart remain unverified for these replacement packages.",
+      "A strictly newer production HTTPS download, confirmation and upgrade was not exercised.",
+      "Offline Windows Sandbox does not establish behaviour with online SmartScreen or a normally configured antivirus environment.",
+      "Package acceptance used silent Setup and explicit app launch; the interactive Finish checkbox was not exercised."
+    ]
+  }
+}
