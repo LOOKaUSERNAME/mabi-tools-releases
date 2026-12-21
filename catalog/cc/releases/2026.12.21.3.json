@@ -2,22 +2,22 @@
   "schemaVersion": 1,
   "productId": "cc",
   "channel": "stable",
-  "status": "pending-publication",
+  "status": "published",
   "version": "2026.12.21.3",
   "centralTag": "cc-v2026.12.21.3",
   "cataloguedAt": "2026-12-21T11:20:59Z",
   "releaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/tag/cc-v2026.12.21.3",
-  "releaseId": null,
-  "publishedAt": null,
-  "replacementVerifiedAt": null,
+  "releaseId": 491106705,
+  "publishedAt": "2026-12-21T11:31:04Z",
+  "replacementVerifiedAt": "2026-12-21T11:31:22Z",
   "source": {
     "repository": "LOOKaUSERNAME/mabi-tools-cc",
     "tag": "v2026.12.21.3",
     "tagObject": "5616ba826a1bfdafe7bbbea3391c3169264c39f6",
     "commit": "539326fc88103bcb04e050e4aa62d50e5fa5dd78",
-    "publishedAt": null,
+    "publishedAt": "2026-12-21T11:29:24Z",
     "releaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-cc/releases/tag/v2026.12.21.3",
-    "releaseId": null
+    "releaseId": 491106259
   },
   "assets": [
     {
@@ -26,9 +26,9 @@
       "size": 65553477,
       "sha256": "fb16fa8d191ba06f324e8d28a01262c8c99ce757823206ddc27a4d749c5cb604",
       "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.21.3/MabiTools-Channel-Checker-2026.12.21.3-win-x64.zip",
-      "assetId": null,
-      "uploadedAt": null,
-      "updatedAt": null
+      "assetId": 915522548,
+      "uploadedAt": "2026-12-21T11:29:47Z",
+      "updatedAt": "2026-12-21T11:30:04Z"
     },
     {
       "role": "installer",
@@ -36,9 +36,9 @@
       "size": 81773274,
       "sha256": "5c25c16e5af7097f5a33ac1db2d7c9f513899f35d7daf1e36befec4f9ae9a6c6",
       "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.21.3/MabiTools-Channel-Checker-2026.12.21.3-Setup-x64.exe",
-      "assetId": null,
-      "uploadedAt": null,
-      "updatedAt": null
+      "assetId": 915522547,
+      "uploadedAt": "2026-12-21T11:29:47Z",
+      "updatedAt": "2026-12-21T11:30:07Z"
     }
   ],
   "build": {
@@ -64,7 +64,7 @@
     "enabled": true,
     "feedId": "cc-native-stable-v1",
     "feedUrl": "https://raw.githubusercontent.com/LOOKaUSERNAME/mabi-tools-releases/main/channels/cc/native-stable-v1.json",
-    "activation": "pending-publication",
+    "activation": "published",
     "legacyWpfFeed": "unchanged",
     "hotkeyManagerFeed": "unchanged"
   },
@@ -72,14 +72,51 @@
     "host": "passed",
     "hostLogSha256": "51638bd94580cadb95dcc3a98ff7e587bb56bcdfaecd414ad4608dfba02223f8",
     "checks": [
-      "Clean annotated-tag build and required bounded host checks passed."
+      "Clean annotated-tag official build, required bounded regressions and package checks passed.",
+      "Focused popover examples, threshold, rounding, reservation, expiry, settlement and unavailable-accounting checks passed at Qt scales 1 and 1.5.",
+      "All 26 contextual usability observations at each scale, existing Help and deterministic motion checks passed.",
+      "Bounded budget acceptance passed with owned-loopback workers and preserved admission, cancellation and completed-data behavior.",
+      "New exact package, compiler, installed and portable payload and component provenance audits passed review.",
+      "Unchanged long-duration, protected-accounting, migration and native high-DPI installer evidence is retained under its original candidate identities."
     ],
     "cleanWindowsGuest": {
-      "result": "PENDING"
+      "result": "PASS",
+      "sourceCommit": "539326fc88103bcb04e050e4aa62d50e5fa5dd78",
+      "tagObject": "5616ba826a1bfdafe7bbbea3391c3169264c39f6",
+      "startedUtc": "2026-12-21T11:27:13.7237711Z",
+      "finishedUtc": "2026-12-21T11:27:52.5452308Z",
+      "checks": [
+        "Exact native usage and channel hover, click, keyboard and screen-edge fixtures passed at Qt scales 1 and 1.5 without skips.",
+        "Exact popover examples and transitions passed on the offline Windows desktop at both scales; screenshots were reviewed.",
+        "Actual Setup Ready and cancellation screens were reviewed; cancellation preserved the previous public installation.",
+        "Upgrade from the previous public release and registration, shortcut, installed and portable startup, normal exit and payload identity checks passed.",
+        "Existing disabled history preference remained byte-identical through upgrade, installed and portable startup and uninstall.",
+        "Uninstall removed the owned application, registration and shortcuts and retained synthetic user data and the shared runtime."
+      ]
     },
-    "publicDownloads": [],
+    "publicDownloads": [
+      {
+        "url": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.21.3/MabiTools-Channel-Checker-2026.12.21.3-win-x64.zip",
+        "size": 65553477,
+        "sha256": "fb16fa8d191ba06f324e8d28a01262c8c99ce757823206ddc27a4d749c5cb604",
+        "verifiedAtUtc": "2026-12-21T11:31:13Z",
+        "authenticated": false
+      },
+      {
+        "url": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.21.3/MabiTools-Channel-Checker-2026.12.21.3-Setup-x64.exe",
+        "size": 81773274,
+        "sha256": "5c25c16e5af7097f5a33ac1db2d7c9f513899f35d7daf1e36befec4f9ae9a6c6",
+        "verifiedAtUtc": "2026-12-21T11:31:22Z",
+        "authenticated": false
+      }
+    ],
     "pending": [
-      "Focused interaction, exact-package guest verification and publication checks."
+      "First-party application, Setup and uninstaller remain unsigned; optional CFG and CET declarations remain absent.",
+      "Original vendor Qt debug metadata remains; static inspection does not establish operating-system enforcement.",
+      "GitHub Actions remains disabled for the release repository; the normal catalogue validator and hub tests are run locally.",
+      "The offline guest used the independently installed pinned runtime and an appropriately sized private viewport gate; product test assertions were unchanged.",
+      "Unchanged native 144-DPI installer evidence retains its original candidate identity; new popover scaling checks use Qt scale factors.",
+      "Offline evidence does not establish online SmartScreen behavior, standard-user missing-runtime consent or a reboot-required runtime outcome."
     ]
   }
 }
