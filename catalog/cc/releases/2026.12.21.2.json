@@ -2,22 +2,22 @@
   "schemaVersion": 1,
   "productId": "cc",
   "channel": "stable",
-  "status": "pending-publication",
+  "status": "published",
   "version": "2026.12.21.2",
   "centralTag": "cc-v2026.12.21.2",
   "cataloguedAt": "2026-12-21T09:07:58Z",
   "releaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/tag/cc-v2026.12.21.2",
-  "releaseId": null,
-  "publishedAt": null,
-  "replacementVerifiedAt": null,
+  "releaseId": 490964384,
+  "publishedAt": "2026-12-21T09:28:48Z",
+  "replacementVerifiedAt": "2026-12-21T09:29:06Z",
   "source": {
     "repository": "LOOKaUSERNAME/mabi-tools-cc",
     "tag": "v2026.12.21.2",
     "tagObject": "aa2c47f6937436c9c53d5f45ac2e9c437ef97e4f",
     "commit": "95b905bb0d913e8aad70c13ed7dc6c60d13438de",
-    "publishedAt": null,
+    "publishedAt": "2026-12-21T09:27:02Z",
     "releaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-cc/releases/tag/v2026.12.21.2",
-    "releaseId": null
+    "releaseId": 490963983
   },
   "assets": [
     {
@@ -26,9 +26,9 @@
       "size": 65553111,
       "sha256": "5f8f8bdeacc297ef88bf00d040d988374ce5d7dcb31821700bd359ab37f21b02",
       "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.21.2/MabiTools-Channel-Checker-2026.12.21.2-win-x64.zip",
-      "assetId": null,
-      "uploadedAt": null,
-      "updatedAt": null
+      "assetId": 915029662,
+      "uploadedAt": "2026-12-21T09:27:25Z",
+      "updatedAt": "2026-12-21T09:27:43Z"
     },
     {
       "role": "installer",
@@ -36,9 +36,9 @@
       "size": 81775253,
       "sha256": "95fce49abf8e213a903ddb54980ece298c6ba08c0c84e71bd379b1ae18545d5c",
       "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.21.2/MabiTools-Channel-Checker-2026.12.21.2-Setup-x64.exe",
-      "assetId": null,
-      "uploadedAt": null,
-      "updatedAt": null
+      "assetId": 915029663,
+      "uploadedAt": "2026-12-21T09:27:25Z",
+      "updatedAt": "2026-12-21T09:27:45Z"
     }
   ],
   "build": {
@@ -64,7 +64,7 @@
     "enabled": true,
     "feedId": "cc-native-stable-v1",
     "feedUrl": "https://raw.githubusercontent.com/LOOKaUSERNAME/mabi-tools-releases/main/channels/cc/native-stable-v1.json",
-    "activation": "pending-publication",
+    "activation": "published",
     "legacyWpfFeed": "unchanged",
     "hotkeyManagerFeed": "unchanged"
   },
@@ -72,14 +72,48 @@
     "host": "passed",
     "hostLogSha256": "51638bd94580cadb95dcc3a98ff7e587bb56bcdfaecd414ad4608dfba02223f8",
     "checks": [
-      "The clean annotated-tag build passed its required host checks and package validation."
+      "Clean annotated-tag official build and required bounded regression gates passed.",
+      "Affected usage states, usability and deterministic motion checks passed at Qt scales 1 and 1.5.",
+      "Short normal and low-capacity loopback motion checks passed with reconciled connection accounting.",
+      "Exact package, installed payload, compiler and component provenance audits passed review.",
+      "Unchanged privacy, accounting, migration and endurance implementations retain their previously completed verification evidence under its original candidate identity."
     ],
     "cleanWindowsGuest": {
-      "result": "PENDING"
+      "result": "PASS",
+      "sourceCommit": "95b905bb0d913e8aad70c13ed7dc6c60d13438de",
+      "tagObject": "aa2c47f6937436c9c53d5f45ac2e9c437ef97e4f",
+      "startedUtc": "2026-12-21T09:22:12.9602661Z",
+      "finishedUtc": "2026-12-21T09:22:48.9745111Z",
+      "checks": [
+        "Exact native usage and channel interaction fixtures passed at Qt scales 1 and 1.5 with no skipped checks: 600 ms usage dwell, 300 ms channel dwell and immediate clicks.",
+        "Actual Setup Ready and cancellation screens were reviewed at native 96 DPI; cancellation preserved the previous installation.",
+        "Upgrade from the previous public release, registered shortcut and normal installed startup and exit passed.",
+        "Portable and installed payloads match the exact packages; offline self-checks and normal portable startup and exit passed.",
+        "Uninstall removed application registration and shortcuts while retaining synthetic profile data and the shared runtime.",
+        "Native 144-DPI installer layout and unaffected installer scenarios retain their original verification evidence."
+      ]
     },
-    "publicDownloads": [],
+    "publicDownloads": [
+      {
+        "url": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.21.2/MabiTools-Channel-Checker-2026.12.21.2-win-x64.zip",
+        "size": 65553111,
+        "sha256": "5f8f8bdeacc297ef88bf00d040d988374ce5d7dcb31821700bd359ab37f21b02",
+        "verifiedAtUtc": "2026-12-21T09:28:56Z",
+        "authenticated": false
+      },
+      {
+        "url": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.21.2/MabiTools-Channel-Checker-2026.12.21.2-Setup-x64.exe",
+        "size": 81775253,
+        "sha256": "95fce49abf8e213a903ddb54980ece298c6ba08c0c84e71bd379b1ae18545d5c",
+        "verifiedAtUtc": "2026-12-21T09:29:06Z",
+        "authenticated": false
+      }
+    ],
     "pending": [
-      "Focused interaction checks, exact-package Windows verification and publication checks."
+      "First-party application, Setup and uninstaller are unsigned; optional CFG and CET declarations remain absent.",
+      "Original vendor Qt components retain their vendor debug-path metadata.",
+      "Offline installer checks do not establish online SmartScreen behavior, standard-user missing-runtime consent or a reboot-required runtime outcome.",
+      "The offline guest used the independently installed pinned runtime. Its private display-size gate was adjusted to the available desktop without changing product assertions."
     ]
   }
 }

@@ -7,7 +7,7 @@ Created and maintained by Nydri.
 | Tool | What it does | Download |
 | --- | --- | --- |
 | Hotkey Manager | Keeps separate, reusable hotkey profiles | [v2026.12.16](https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/tag/hm-v2026.12.16) |
-| Channel Checker | Compares channel response time and stability | [v2026.12.20.3](https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/tag/cc-v2026.12.20.3) |
+| Channel Checker | Compares channel response time and stability | [v2026.12.21.2](https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/tag/cc-v2026.12.21.2) |
 | Combat Analyser | Records and analyses combat | TBA |
 
 Download and run the Windows installer.
