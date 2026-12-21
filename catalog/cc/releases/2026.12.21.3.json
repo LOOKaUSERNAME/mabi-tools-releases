@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "productId": "cc",
+  "channel": "stable",
+  "status": "pending-publication",
+  "version": "2026.12.21.3",
+  "centralTag": "cc-v2026.12.21.3",
+  "cataloguedAt": "2026-12-21T11:20:59Z",
+  "releaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/tag/cc-v2026.12.21.3",
+  "releaseId": null,
+  "publishedAt": null,
+  "replacementVerifiedAt": null,
+  "source": {
+    "repository": "LOOKaUSERNAME/mabi-tools-cc",
+    "tag": "v2026.12.21.3",
+    "tagObject": "5616ba826a1bfdafe7bbbea3391c3169264c39f6",
+    "commit": "539326fc88103bcb04e050e4aa62d50e5fa5dd78",
+    "publishedAt": null,
+    "releaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-cc/releases/tag/v2026.12.21.3",
+    "releaseId": null
+  },
+  "assets": [
+    {
+      "role": "portable",
+      "name": "MabiTools-Channel-Checker-2026.12.21.3-win-x64.zip",
+      "size": 65553477,
+      "sha256": "fb16fa8d191ba06f324e8d28a01262c8c99ce757823206ddc27a4d749c5cb604",
+      "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.21.3/MabiTools-Channel-Checker-2026.12.21.3-win-x64.zip",
+      "assetId": null,
+      "uploadedAt": null,
+      "updatedAt": null
+    },
+    {
+      "role": "installer",
+      "name": "MabiTools-Channel-Checker-2026.12.21.3-Setup-x64.exe",
+      "size": 81773274,
+      "sha256": "5c25c16e5af7097f5a33ac1db2d7c9f513899f35d7daf1e36befec4f9ae9a6c6",
+      "downloadUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/download/cc-v2026.12.21.3/MabiTools-Channel-Checker-2026.12.21.3-Setup-x64.exe",
+      "assetId": null,
+      "uploadedAt": null,
+      "updatedAt": null
+    }
+  ],
+  "build": {
+    "builtAtUtc": "2026-12-21T11:20:42.5449675Z",
+    "sourceCommit": "539326fc88103bcb04e050e4aa62d50e5fa5dd78",
+    "sourceTag": "v2026.12.21.3",
+    "tagObject": "5616ba826a1bfdafe7bbbea3391c3169264c39f6",
+    "qtSourceSha256": "aeb78d29291a2b5fd53cb55950f8f5065b4978c25fb1d77f627d695ab9adf21e",
+    "runtimeVersion": "14.52.37029.0",
+    "runtimeMinimumVersion": "14.50.35719.0",
+    "runtimeSha256": "9c02c9ed120f671b900e6b9471d890e3b2414117a7e53f4ae2e855466fa2b7c9",
+    "architecture": "windows-x64",
+    "qtVersion": "6.10.2"
+  },
+  "installer": {
+    "appId": "{B81A179F-E1D0-471B-B274-B521D71C8088}",
+    "installDirectory": "%LOCALAPPDATA%\\Programs\\MabiTools\\Channel Checker",
+    "dataDirectory": "%LOCALAPPDATA%\\MabiTools-ChannelChecker",
+    "shortcut": "MabiTools\\Channel Checker",
+    "executable": "MabiTools.ChannelChecker.exe"
+  },
+  "updaterPolicy": {
+    "enabled": true,
+    "feedId": "cc-native-stable-v1",
+    "feedUrl": "https://raw.githubusercontent.com/LOOKaUSERNAME/mabi-tools-releases/main/channels/cc/native-stable-v1.json",
+    "activation": "pending-publication",
+    "legacyWpfFeed": "unchanged",
+    "hotkeyManagerFeed": "unchanged"
+  },
+  "verification": {
+    "host": "passed",
+    "hostLogSha256": "51638bd94580cadb95dcc3a98ff7e587bb56bcdfaecd414ad4608dfba02223f8",
+    "checks": [
+      "Clean annotated-tag build and required bounded host checks passed."
+    ],
+    "cleanWindowsGuest": {
+      "result": "PENDING"
+    },
+    "publicDownloads": [],
+    "pending": [
+      "Focused interaction, exact-package guest verification and publication checks."
+    ]
+  }
+}
