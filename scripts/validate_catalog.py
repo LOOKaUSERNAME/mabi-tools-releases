@@ -256,7 +256,44 @@ def validate_record(
         product,
         version,
     )
+    validate_availability(record, product, channel_name, context)
     return record
+
+
+def validate_availability(record: dict, product: dict, channel_name: str, context: str) -> None:
+    """Keep withdrawn provenance readable without advertising it as available.
+
+    An absent marker preserves existing records' published availability. A
+    withdrawal retains original assets and identities, and must point directly
+    to an available record for the same product/channel, never to itself or a
+    chain of withdrawn releases. The replacement need not have a higher version.
+    """
+    if "availability" not in record:
+        return
+    availability = record["availability"]
+    require(isinstance(availability, dict) and availability.get("status") == "withdrawn",
+            f"{context}: invalid availability")
+    replacement_version = availability.get("replacementVersion")
+    require(isinstance(replacement_version, str), f"{context}: missing replacement version")
+    validate_version(replacement_version, product, context)
+    require(replacement_version != record["version"], f"{context}: withdrawal cannot replace itself")
+    replacement_path = ROOT / "catalog" / product["id"] / "releases" / f"{replacement_version}.json"
+    require(replacement_path.is_file(), f"{context}: replacement record does not exist")
+    replacement = read_json(replacement_path)
+    require(replacement.get("productId") == product["id"] and
+            replacement.get("channel") == channel_name and
+            replacement.get("version") == replacement_version and
+            "availability" not in replacement and
+            replacement.get("status", "published") == "published",
+            f"{context}: replacement must be available for the same product and channel")
+    expected_url = f"https://github.com/{REPOSITORY}/releases/tag/{product['id']}-v{replacement_version}"
+    require(availability.get("replacementReleaseUrl") == expected_url == replacement.get("releaseUrl"),
+            f"{context}: wrong replacement release URL")
+
+
+def require_available(record: dict, context: str) -> None:
+    """Active feeds must never direct clients to retained withdrawn downloads."""
+    require("availability" not in record, f"{context}: withdrawn release cannot be an active update target")
 
 
 def cc_feeds_for_record(record: dict) -> dict[str, dict]:
@@ -266,6 +303,7 @@ def cc_feeds_for_record(record: dict) -> dict[str, dict]:
     The oldest client pins a retired repository name, so its optional source
     field is omitted. No replacement or misleading source identity is invented.
     """
+    require_available(record, "CC feed generation")
     fields = ("role", "name", "size", "sha256", "downloadUrl")
     native = {
         "schemaVersion": 1, "productId": "cc", "channel": "stable",
@@ -341,6 +379,7 @@ def validate_channel(path: Path, product: dict, channel_name: str, allow_pending
         product,
         channel_name,
     )
+    require_available(record, context)
 
     release = channel.get("release")
     require(isinstance(release, dict), f"{context}: missing current release")

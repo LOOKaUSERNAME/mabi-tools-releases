@@ -3,6 +3,11 @@
   "productId": "hm",
   "version": "2026.12.16.1",
   "channel": "stable",
+  "availability": {
+    "status": "withdrawn",
+    "replacementVersion": "2026.12.16",
+    "replacementReleaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/tag/hm-v2026.12.16"
+  },
   "centralTag": "hm-v2026.12.16.1",
   "releaseUrl": "https://github.com/LOOKaUSERNAME/mabi-tools-releases/releases/tag/hm-v2026.12.16.1",
   "cataloguedAt": "2026-12-16T04:08:50Z",
